@@ -1,0 +1,15 @@
+{
+    "geode": "v6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "morphothenoob.custom-menu-music",
+    "name": "Custom Menu Music",
+    "version": "v1.0.0",
+    "developer": "MorphoTheNoob",
+    "description": "Change Geometry Dash menu music using a song ID.",
+    "tags": [
+        "music",
+        "customization"
+    ]
+}
