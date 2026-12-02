@@ -8,11 +8,15 @@
     "name": "Custom Menu Music",
     "version": "v1.0.0",
     "developer": "MorphoYT",
-    "description": "Change Geometry Dash menu music using a Newgrounds song ID.",
+    "description": "Play your chosen song in the Geometry Dash main menu.",
+    "tags": [
+        "music",
+        "customization"
+    ],
     "settings": {
         "song-id": {
-            "name": "Song ID",
-            "description": "Enter the Newgrounds song ID for your menu music.",
+            "name": "Newgrounds Song ID",
+            "description": "Enter a song ID.",
             "type": "string",
             "default": ""
         }
