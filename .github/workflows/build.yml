@@ -1,1 +1,26 @@
 
+name: Build Custom Menu Music
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Geode SDK
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: "v6.1.0"
+
+      - name: Build
+        run: |
+          geode sdk install
+          geode build
