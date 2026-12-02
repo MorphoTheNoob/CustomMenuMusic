@@ -3,13 +3,17 @@
     "gd": {
         "win": "2.2091"
     },
-    "id": "morphothenoob.custom-menu-music",
+    "id": "morphoyt.custom-menu-music",
     "name": "Custom Menu Music",
     "version": "v1.0.0",
     "developer": "MorphoTheNoob",
     "description": "Change Geometry Dash menu music using a song ID.",
-    "tags": [
-        "music",
-        "customization"
-    ]
+    "settings": {
+        "song-id": {
+            "name": "Newgrounds Song ID",
+            "description": "Enter the ID of the song you want in the main menu.",
+            "type": "string",
+            "default": ""
+        }
+    }
 }
