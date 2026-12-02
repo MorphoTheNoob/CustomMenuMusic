@@ -1,3 +1,4 @@
+
 {
     "geode": "v6.1.0",
     "gd": {
@@ -6,12 +7,12 @@
     "id": "morphoyt.custom-menu-music",
     "name": "Custom Menu Music",
     "version": "v1.0.0",
-    "developer": "MorphoTheNoob",
-    "description": "Change Geometry Dash menu music using a song ID.",
+    "developer": "MorphoYT",
+    "description": "Change Geometry Dash menu music using a Newgrounds song ID.",
     "settings": {
         "song-id": {
-            "name": "Newgrounds Song ID",
-            "description": "Enter the ID of the song you want in the main menu.",
+            "name": "Song ID",
+            "description": "Enter the Newgrounds song ID for your menu music.",
             "type": "string",
             "default": ""
         }
