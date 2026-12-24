@@ -1,10 +1,11 @@
 
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GameManager.hpp>
-#include <Geode/loader/SettingV3.hpp>
 
 #include <filesystem>
 #include <string>
+#include <algorithm>
+#include <cctype>
 
 using namespace geode::prelude;
 
@@ -16,12 +17,39 @@ namespace CustomMenuMusic {
         return Mod::get()->getSettingValue<bool>("enabled");
     }
 
+    float getVolume() {
+        return static_cast<float>(
+            Mod::get()->getSettingValue<double>("volume")
+        );
+    }
+
+    bool shouldLoop() {
+        return Mod::get()->getSettingValue<bool>("loop");
+    }
+
     std::filesystem::path getLocalFile() {
         return Mod::get()->getSettingValue<std::filesystem::path>("local-file");
     }
 
     std::string getSongID() {
         return Mod::get()->getSettingValue<std::string>("song-id");
+    }
+
+    bool isSupportedFile(const std::filesystem::path& file) {
+        auto extension = file.extension().string();
+
+        std::transform(
+            extension.begin(),
+            extension.end(),
+            extension.begin(),
+            [](unsigned char c) {
+                return static_cast<char>(std::tolower(c));
+            }
+        );
+
+        return extension == ".mp3" ||
+               extension == ".ogg" ||
+               extension == ".wav";
     }
 
     bool playLocalMusic() {
@@ -31,33 +59,29 @@ namespace CustomMenuMusic {
             return false;
         }
 
-        if (!std::filesystem::exists(file)) {
-            log::warn("Custom Menu Music: File does not exist: {}", file.string());
+        std::error_code error;
+
+        if (!std::filesystem::exists(file, error) ||
+            !std::filesystem::is_regular_file(file, error)) {
+            log::warn("Custom Menu Music: Selected file does not exist.");
             return false;
         }
 
-        auto extension = file.extension().string();
-
-        if (extension != ".mp3" &&
-            extension != ".MP3" &&
-            extension != ".ogg" &&
-            extension != ".OGG" &&
-            extension != ".wav" &&
-            extension != ".WAV") {
+        if (!isSupportedFile(file)) {
             log::warn("Custom Menu Music: Unsupported audio format.");
             return false;
         }
 
-        auto path = file.string();
+        float volume = std::clamp(getVolume(), 0.0f, 1.0f);
 
         FMODAudioEngine::sharedEngine()->playMusic(
-            path,
-            true,
-            0.5f,
+            file.string(),
+            shouldLoop(),
+            volume,
             0
         );
 
-        log::info("Custom Menu Music: Playing {}", path);
+        log::info("Custom Menu Music: Playing {}", file.string());
         return true;
     }
 
@@ -75,13 +99,11 @@ namespace CustomMenuMusic {
 
         if (!songID.empty()) {
             log::warn(
-                "Custom Menu Music: Newgrounds ID {} is saved, "
-                "but Newgrounds audio retrieval is not configured.",
+                "Custom Menu Music: Newgrounds ID {} is not yet resolved.",
                 songID
             );
         }
 
-        // Safe fallback when no playable custom track is available.
         GameManager::sharedState()->playMenuMusic();
     }
 }
@@ -102,15 +124,6 @@ class $modify(CustomMenuMusicGameManager, GameManager) {
             return;
         }
 
-        auto songID = CustomMenuMusic::getSongID();
-
-        if (!songID.empty()) {
-            log::warn(
-                "Custom Menu Music: Newgrounds ID {} has no resolved audio.",
-                songID
-            );
-        }
-
         GameManager::playMenuMusic();
     }
 }
@@ -118,7 +131,6 @@ class $modify(CustomMenuMusicGameManager, GameManager) {
 $on_mod(Loaded) {
     log::info("Custom Menu Music loaded!");
 
-    // Apply the selected music when the Apply button is pressed.
     ButtonSettingPressedEventV3(
         Mod::get(),
         "music-actions"
@@ -127,17 +139,11 @@ $on_mod(Loaded) {
             return;
         }
 
-        if (!CustomMenuMusic::isEnabled()) {
-            log::warn("Custom Menu Music is disabled.");
-            return;
-        }
-
         CustomMenuMusic::isApplying = true;
         CustomMenuMusic::applyMusic();
         CustomMenuMusic::isApplying = false;
     }).leak();
 
-    // Re-apply local music when the enable setting changes.
     listenForSettingChanges("enabled", [](bool enabled) {
         if (enabled) {
             CustomMenuMusic::applyMusic();
