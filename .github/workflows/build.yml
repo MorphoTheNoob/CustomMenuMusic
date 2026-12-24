@@ -3,6 +3,9 @@ name: Build Custom Menu Music
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
