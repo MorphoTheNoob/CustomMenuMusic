@@ -18,15 +18,18 @@ jobs:
         include:
           - target: Win64
             os: windows-latest
+
           - target: MacOS
             os: macos-latest
-          - target: Android
-            os: ubuntu-latest
+
           - target: iOS
             os: macos-latest
 
+          - target: Android64
+            os: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Build Geode mod
@@ -35,10 +38,12 @@ jobs:
         with:
           sdk: given
           target: ${{ matrix.target }}
+          ccache-variant: none
+          combine: false
 
       - name: Upload mod
-        uses: actions/upload-artifact@v4
         if: success()
+        uses: actions/upload-artifact@v4
         with:
           name: CustomMenuMusic-${{ matrix.target }}
           path: ${{ steps.build.outputs.build-output }}
