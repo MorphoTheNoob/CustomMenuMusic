@@ -1,14 +1,23 @@
+
 # Custom Menu Music
 
-Customize your Geometry Dash menu music.
+Replace the Geometry Dash menu soundtrack with your own music!
 
-## Settings
+## Features
 
-- Enable or disable the mod.
-- Select a local audio file.
-- Enter a Newgrounds song ID.
+- Play custom local audio files.
+- Enter Newgrounds song IDs.
+- Apply music directly from the settings.
+- Adjustable volume.
+- Loop playback.
+- Automatic music selection.
+- Original soundtrack fallback.
 
-## Supported file formats
+## How to use
+
+Open settings.
+
+## Supported formats
 
 - MP3
 - OGG
