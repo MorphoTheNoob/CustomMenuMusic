@@ -1,21 +1,17 @@
-
 # Custom Menu Music
 
-Replace the Geometry Dash menu soundtrack with your own music!
+A simple Geometry Dash Geode mod that lets you replace the main menu music with your own audio file.
 
 ## Features
 
-- Play custom local audio files.
-- Enter Newgrounds song IDs.
-- Apply music directly from the settings.
-- Adjustable volume.
-- Loop playback.
-- Automatic music selection.
-- Original soundtrack fallback.
+- Select a local MP3, OGG or WAV file.
+- Apply your selected music directly from the mod settings.
+- Enable or disable custom music.
+- Automatically use the original menu music when custom music is disabled or unavailable.
 
 ## How to use
 
-Open settings.
+- Open settings.
 
 ## Supported formats
 
