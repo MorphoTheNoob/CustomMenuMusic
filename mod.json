@@ -11,17 +11,20 @@
     "name": "Custom Menu Music",
     "version": "v1.0.0",
     "developer": "MorphoYT",
-    "description": "Replace Geometry Dash menu music with Newgrounds songs or local audio files.",
+    "description": "Customize Geometry Dash menu music with Newgrounds songs or local audio files.",
     "links": {
         "source": "https://github.com/MorphoYT/Custom-Menu-Music"
     },
     "tags": [
         "music",
         "customization",
-        "utility",
-        "universal"
+        "utility"
     ],
     "settings": {
+        "music-title": {
+            "type": "title",
+            "name": "Music Settings"
+        },
         "enabled": {
             "type": "bool",
             "name": "Enable Custom Music",
@@ -31,18 +34,23 @@
             "type": "string",
             "name": "Newgrounds Song ID",
             "description": "Enter a Newgrounds song ID.",
-            "default": ""
+            "default": "",
+            "filter": "0123456789"
         },
         "local-file": {
             "type": "file",
             "name": "Local Music File",
-            "description": "Choose an audio file.",
+            "description": "Choose an audio file from your device.",
             "default": "",
             "control": {
                 "dialog": "open",
                 "filters": [
                     {
-                        "files": ["*.mp3", "*.ogg", "*.wav"],
+                        "files": [
+                            "*.mp3",
+                            "*.ogg",
+                            "*.wav"
+                        ],
                         "description": "Audio files"
                     }
                 ]
