@@ -3,37 +3,31 @@
     "gd": {
         "win": "2.2091",
         "mac": "2.2091",
-        "android": "2.2091",
-        "ios": "2.2091"
+        "ios": "2.2091",
+        "android": "2.2091"
     },
     "id": "morphoyt.custom-menu-music",
     "name": "Custom Menu Music",
-    "version": "v1.0.0",
+    "version": "1.0.0",
     "developer": "MorphoYT",
-    "description": "Change the Geometry Dash menu music using a local audio file.",
-    "links": {
-        "source": "https://github.com/MorphoTheNoob/CustomMenuMusic"
-    },
-    "tags": [
-        "music",
-        "customization",
-        "utility"
-    ],
+    "description": "Replace the Geometry Dash main menu music with your own local audio file.",
+    "repository": "https://github.com/MorphoTheNoob/CustomMenuMusic",
     "settings": {
-        "music-title": {
-            "type": "title",
-            "name": "Custom Menu Music"
-        },
         "enabled": {
             "type": "bool",
             "name": "Enable Custom Music",
+            "description": "Enable or disable custom menu music.",
             "default": true
         },
-        "local-file": {
+        "music-file": {
             "type": "file",
             "name": "Music File",
             "description": "Select an MP3, OGG or WAV file.",
             "default": "",
+            "platforms": [
+                "win",
+                "mac"
+            ],
             "control": {
                 "dialog": "open",
                 "filters": [
@@ -43,14 +37,14 @@
                             "*.ogg",
                             "*.wav"
                         ],
-                        "description": "Audio files"
+                        "description": "Audio Files"
                     }
                 ]
             }
         },
-        "music-actions": {
+        "apply-button": {
             "type": "button",
-            "description": "Apply your selected music.",
+            "description": "Apply your selected menu music.",
             "buttons": {
                 "apply": "Apply"
             }
