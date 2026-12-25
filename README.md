@@ -1,2 +1,2 @@
-# CustomMenuMusic
-A Geometry Dash Geode mod that lets you change menu music using a Newgrounds song ID.
+# Custom Menu Music
+Replace the Geometry Dash main menu music with your own local audio file.
