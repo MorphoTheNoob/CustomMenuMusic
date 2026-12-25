@@ -1,62 +1,83 @@
 
 #include <Geode/Geode.hpp>
-#include <Geode/modify/GameManager.hpp>
 #include <Geode/loader/SettingV3.hpp>
+#include <Geode/modify/GameManager.hpp>
 
 #include <filesystem>
+#include <string>
+#include <cctype>
 
 using namespace geode::prelude;
 
 namespace CustomMenuMusic {
 
-    bool isEnabled() {
-        return Mod::get()->getSettingValue<bool>("enabled");
-    }
+    bool isValidMusicFile() {
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
 
-    std::filesystem::path getMusicFile() {
-        return Mod::get()->getSettingValue<std::filesystem::path>("local-file");
+        auto mod = Mod::get();
+
+        if (!mod->getSettingValue<bool>("enabled")) {
+            return false;
+        }
+
+        auto path = mod->getSettingValue<std::filesystem::path>("music-file");
+
+        if (path.empty()) {
+            return false;
+        }
+
+        std::error_code ec;
+
+        if (!std::filesystem::is_regular_file(path, ec) || ec) {
+            return false;
+        }
+
+        auto extension = path.extension().string();
+
+        for (auto& c : extension) {
+            c = static_cast<char>(
+                std::tolower(static_cast<unsigned char>(c))
+            );
+        }
+
+        return extension == ".mp3" ||
+               extension == ".ogg" ||
+               extension == ".wav";
+
+#else
+        return false;
+#endif
     }
 
     bool playCustomMusic() {
-        if (!isEnabled()) {
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+
+        if (!isValidMusicFile()) {
             return false;
         }
 
-        auto file = getMusicFile();
-
-        if (file.empty()) {
-            return false;
-        }
-
-        std::error_code error;
-
-        if (!std::filesystem::is_regular_file(file, error)) {
-            log::warn("Custom Menu Music: File not found.");
-            return false;
-        }
-
-        auto extension = file.extension().string();
-
-        if (extension != ".mp3" &&
-            extension != ".MP3" &&
-            extension != ".ogg" &&
-            extension != ".OGG" &&
-            extension != ".wav" &&
-            extension != ".WAV") {
-            log::warn("Custom Menu Music: Unsupported file format.");
-            return false;
-        }
+        auto path = Mod::get()->getSettingValue<std::filesystem::path>(
+            "music-file"
+        );
 
         FMODAudioEngine::sharedEngine()->playMusic(
-            file.string(),
+            path.string(),
             true,
-            0.5f,
+            1.0f,
             0
         );
 
-        log::info("Custom Menu Music: Playing {}", file.string());
-
         return true;
+
+#else
+        return false;
+#endif
+    }
+
+    void applyMusic() {
+        if (!playCustomMusic()) {
+            GameManager::sharedState()->playMenuMusic();
+        }
     }
 }
 
@@ -71,20 +92,21 @@ class $modify(CustomMenuMusicGameManager, GameManager) {
 }
 
 $on_mod(Loaded) {
-    log::info("Custom Menu Music loaded!");
-
     ButtonSettingPressedEventV3(
         Mod::get(),
-        "music-actions"
-    ).listen([](std::string button) {
-        if (button != "apply") {
+        "apply-button"
+    ).listen([](std::string buttonKey) {
+        if (buttonKey != "apply") {
             return;
         }
 
-        GameManager::sharedState()->playMenuMusic();
+        CustomMenuMusic::applyMusic();
     }).leak();
 
-    listenForSettingChanges("enabled", [](bool enabled) {
-        GameManager::sharedState()->playMenuMusic();
-    });
+    listenForSettingChanges(
+        "enabled",
+        [](bool enabled) {
+            GameManager::sharedState()->playMenuMusic();
+        }
+    );
 }
