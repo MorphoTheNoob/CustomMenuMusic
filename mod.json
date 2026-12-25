@@ -1,10 +1,9 @@
+
 {
     "geode": "6.1.0",
     "gd": {
         "win": "2.2091",
-        "mac": "2.2091",
-        "ios": "2.2091",
-        "android": "2.2091"
+        "mac": "2.2091"
     },
     "id": "morphoyt.custom-menu-music",
     "name": "Custom Menu Music",
@@ -16,7 +15,6 @@
         "enabled": {
             "type": "bool",
             "name": "Enable Custom Music",
-            "description": "Enable or disable custom menu music.",
             "default": true
         },
         "music-file": {
@@ -24,19 +22,11 @@
             "name": "Music File",
             "description": "Select an MP3, OGG or WAV file.",
             "default": "",
-            "platforms": [
-                "win",
-                "mac"
-            ],
             "control": {
                 "dialog": "open",
                 "filters": [
                     {
-                        "files": [
-                            "*.mp3",
-                            "*.ogg",
-                            "*.wav"
-                        ],
+                        "files": ["*.mp3", "*.ogg", "*.wav"],
                         "description": "Audio Files"
                     }
                 ]
@@ -44,7 +34,7 @@
         },
         "apply-button": {
             "type": "button",
-            "description": "Apply your selected menu music.",
+            "description": "Apply selected music.",
             "buttons": {
                 "apply": "Apply"
             }
