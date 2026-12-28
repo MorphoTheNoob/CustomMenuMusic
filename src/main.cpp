@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/loader/SettingV3.hpp>
 #include <Geode/modify/GameManager.hpp>
 #include <Geode/binding/FMODAudioEngine.hpp>
 
@@ -71,4 +72,4 @@ class $modify(CustomMenuMusicGameManager, GameManager) {
 
         GameManager::playMenuMusic();
     }
-}
+};
