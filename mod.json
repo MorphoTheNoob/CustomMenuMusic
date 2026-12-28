@@ -1,0 +1,36 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "mac": "2.2091"
+    },
+    "id": "morphoyt.custom-menu-music",
+    "name": "Custom Menu Music",
+    "version": "1.0.0",
+    "developer": "MorphoYT",
+    "description": "Replace the Geometry Dash main menu music with your own local audio file.",
+    "repository": "https://github.com/MorphoTheNoob/CustomMenuMusic",
+    "settings": {
+        "enabled": {
+            "type": "bool",
+            "name": "Enable Custom Music",
+            "description": "Enable or disable your custom menu music.",
+            "default": true
+        },
+        "music-file": {
+            "type": "file",
+            "name": "Music File",
+            "description": "Choose an MP3, OGG or WAV file.",
+            "default": "",
+            "control": {
+                "dialog": "open",
+                "filters": [
+                    {
+                        "files": ["*.mp3", "*.ogg", "*.wav"],
+                        "description": "Audio Files"
+                    }
+                ]
+            }
+        }
+    }
+}
